@@ -611,6 +611,211 @@ setInterval(() => {
 }, 20000);
 </script>
 
+<!-- SECOND MATCH COUNTDOWN -->
+
+<div class="quidditch-panel" id="second-match-panel">
+
+  <div id="second-countdown-view">
+
+    <div class="quidditch-panel-title">
+      Another Match Approaches
+    </div>
+
+    <div class="quidditch-divider"></div>
+
+    <div id="second-match-name" style="
+      text-align:center;
+      color:#c9dcff;
+      font-size:14px;
+      font-weight:bold;
+      margin-bottom:12px;
+      text-shadow:0 0 7px rgba(120,160,255,.45);
+    ">
+      Rising Momentum vs Hogwarts High School 🏰
+    </div>
+
+    <div id="second-countdown" style="
+      text-align:center;
+      font-family:Arial,sans-serif;
+      font-size:16px;
+      font-weight:bold;
+      color:#efd17c;
+      letter-spacing:1px;
+      margin:10px 0;
+      text-shadow:0 0 8px rgba(255,215,120,.35);
+    ">
+      COUNTDOWN INITIALISING...
+    </div>
+
+    <div style="
+      text-align:center;
+      font-size:9px;
+      color:#9fb8e8;
+      letter-spacing:1px;
+      margin-bottom:12px;
+    ">
+      UNTIL THE BROOMS TAKE FLIGHT
+    </div>
+
+    <a id="second-match-link"
+      href="#"
+      target="_blank"
+      rel="noopener"
+      class="quidditch-link"
+      style="max-width:230px; margin:auto;">
+      ENTER THE QUIDDITCH STADIUM
+    </a>
+
+  </div>
+
+  <div id="second-magic-view" style="display:none;">
+
+    <div class="quidditch-sky">
+
+      <div class="flying-broom">🧹</div>
+      <div class="golden-snitch">🏟️</div>
+      <div class="mystery-cup">🏆❓</div>
+
+      <div class="quidditch-magic-title">
+        THE BROOMS ARE FLYING 🧹
+      </div>
+
+      <div class="quidditch-magic-subtitle">
+        MAGIC IS IN THE AIR
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+<script>
+(function () {
+
+/*
+========================================
+⚙️ SECOND MATCH CONTROL ROOM
+EDIT THESE THREE LINES
+========================================
+*/
+
+const matchName =
+  "Hogwarts High School vs Rising Momentum";
+
+const matchDate =
+  "2027-01-07T18:15:15+00:00";
+
+const matchLink =
+  "https://www.chess.com/club/matches/rising-momentum/5019466";
+
+/*
+========================================
+⚙️ INDEPENDENT MATCH MACHINERY
+========================================
+*/
+
+const panel =
+  document.getElementById("second-match-panel");
+
+const nameElement =
+  panel.querySelector("#second-match-name");
+
+const countdownElement =
+  panel.querySelector("#second-countdown");
+
+const linkElement =
+  panel.querySelector("#second-match-link");
+
+const countdownView =
+  panel.querySelector("#second-countdown-view");
+
+const magicView =
+  panel.querySelector("#second-magic-view");
+
+
+nameElement.textContent = matchName;
+linkElement.href = matchLink;
+
+
+function updateCountdown() {
+
+  const now = Date.now();
+
+  const destination =
+    new Date(matchDate).getTime();
+
+  const distance = destination - now;
+
+  if (distance <= 0) {
+
+    countdownElement.textContent =
+      "THE MATCH IS ABOUT TO BEGIN! 🧹";
+
+    return;
+  }
+
+  const days =
+    Math.floor(distance / (1000 * 60 * 60 * 24));
+
+  const hours =
+    Math.floor(
+      (distance % (1000 * 60 * 60 * 24))
+      / (1000 * 60 * 60)
+    );
+
+  const minutes =
+    Math.floor(
+      (distance % (1000 * 60 * 60))
+      / (1000 * 60)
+    );
+
+  const seconds =
+    Math.floor(
+      (distance % (1000 * 60))
+      / 1000
+    );
+
+  countdownElement.textContent =
+    days + "D · " +
+    hours + "H · " +
+    minutes + "M · " +
+    seconds + "S";
+
+}
+
+
+function showCountdownView() {
+  countdownView.style.display = "block";
+  magicView.style.display = "none";
+}
+
+function showMagicView() {
+  countdownView.style.display = "none";
+  magicView.style.display = "block";
+}
+
+
+updateCountdown();
+
+setInterval(updateCountdown, 1000);
+
+showCountdownView();
+
+setInterval(function () {
+
+  showMagicView();
+
+  setTimeout(function () {
+    showCountdownView();
+  }, 8000);
+
+}, 20000);
+
+})();
+</script>
+
     <!-- SPECIAL AWARDS TRINITY -->
 
 <div class="panel" id="awards-panel">
